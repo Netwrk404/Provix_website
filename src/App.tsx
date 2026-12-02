@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Menu, MessageCircle, Pause, Play, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Award, BriefcaseBusiness, ChevronLeft, ChevronRight, GraduationCap, Languages, MapPin, Medal, Menu, MessageCircle, Pause, Play, Trophy, X } from 'lucide-react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { siteConfig } from './config'
 import './App.css'
@@ -208,7 +208,7 @@ function Footer() {
           <p>Professional sports coaching and sports retail solutions across the UAE and GCC.</p>
         </div>
         <div><h4>Explore</h4><Link to="/about">About PROVIX</Link><Link to="/academy">Badminton Academy</Link><Link to="/retail">ONE+ SPORTS</Link></div>
-        <div><h4>Connect</h4><Link to="/contact">Contact Us</Link>{siteConfig.email && <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>}<a href={siteConfig.socialUrl || '#'}>Instagram</a></div>
+        <div><h4>Connect</h4><Link to="/contact">Contact Us</Link>{siteConfig.email && <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>}<a href={siteConfig.socialUrl || '#'} target="_blank" rel="noreferrer">Instagram</a></div>
       </div>
       <div className="footer-bottom"><span>© {year} PROVIX. All rights reserved.</span><span>UAE · GCC</span></div>
     </footer>
@@ -248,7 +248,7 @@ function Home() {
         <div className="section-heading reveal"><p className="eyebrow">THE PROVIX GROUP</p><h2>Sport, developed and delivered with purpose.</h2><p className="intro-copy">A connected approach to coaching, athlete growth and sports equipment.</p></div>
         <div className="feature-grid">
           <Link className="feature-card reveal" to="/academy">
-            <div className="feature-card-visual"><img src={images.badminton} alt="Badminton coaching session" /></div>
+            <div className="feature-card-visual"><img src="/Image.jpg" alt="Badminton coaching session" /></div>
             <div className="feature-card-copy">
               <p className="feature-card-kicker">PROVIX ACADEMY</p>
               <h3>Build your game.</h3>
@@ -321,6 +321,169 @@ function PageBanner({ eyebrow, title, copy, image }: { eyebrow: string; title: s
   return <section className="page-banner" style={{ backgroundImage: `linear-gradient(90deg, rgba(5,21,49,.94), rgba(5,21,49,.35)), url(${image})` }}><div><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p>{copy}</p></div></section>
 }
 
+function AcademyCoachProfile() {
+  const [activeHighlight, setActiveHighlight] = useState<number | null>(null)
+  const coachingHistory = [
+    { role: 'Head Coach, Badminton Department', organisation: 'Ajman University', period: '2026–2027' },
+    { role: 'Head Coach', organisation: 'Alraed Sports, Abu Dhabi', period: '2024–2026' },
+    { role: 'Head Coach', organisation: 'Alraed Sports, Dubai', period: '2023–2024' },
+    { role: 'Head Coach', organisation: 'Indian Social Cultural Centre, Fujairah / Kalba', period: '2022–2023' },
+    { role: 'Head Coach', organisation: 'Indian Social Club, Ras Al Khaimah', period: '2021–2022' },
+    { role: 'Senior Coach', organisation: 'Bangalore, India', period: '2018–2019' },
+  ]
+  const uaeResults = [
+    'UAE Fire Rallies Senior Tour — MD 35 runner-up, 2026',
+    'Emirates NBD UAE Badminton Seniors Elite Tour — MD 35 runner-up, 2026',
+    'ISC Abu Dhabi Badminton Championship — runner-up, 2024',
+    'Shuttle Time Dubai Badminton Championship — runner-up, 2023',
+    'AE Badminton Federation Open 80+ Championship — runner-up, 2021',
+    'Indian Club Dubai Air Badminton Open — runner-up, 2018',
+    'Seven Sees Badminton Championship — winner, 2018',
+    'Umm Al Quwain Indian Association Open Badminton Championship — winner, 2018',
+  ]
+  const qualifications = [
+    { name: 'BWF Level 1 Coaching Certification', detail: 'August 2022', issuer: 'Badminton World Federation' },
+    { name: 'NS-NIS India SAI Certified', detail: 'May 2026 · Bangalore SAI Centre', issuer: 'Sports Authority of India' },
+    { name: 'Strength & Conditioning Level 1', detail: '2025', issuer: 'International University Strength and Conditioning Association (IUSCA)' },
+  ]
+  const experienceHighlights = [
+    { label: 'HEAD COACH EXPERIENCE', value: '8 years', detail: 'Eight years of head coaching across badminton programmes in India and the UAE.', position: 'experience' },
+    { label: 'COACHING LEADERSHIP', value: '6 appointments', detail: 'Head Coach and Senior Coach roles across India and the UAE.', position: 'leadership' },
+    { label: 'BWF WORLD MD RANK', value: 'Career best 497', detail: 'World Men’s Doubles ranking · BWF ID 41947 · UAE.', position: 'ranking' },
+    { label: 'UAE CHAMPIONSHIPS', value: 'Two title wins', detail: 'Winner · Seven Sees Championship, 2018; winner · Umm Al Quwain Indian Association Open, 2018.', position: 'winner' },
+  ]
+
+  return (
+    <div className="coach-profile">
+      <section className="coach-hero" aria-labelledby="coach-name">
+        <div className="coach-hero-copy">
+          <p className="eyebrow">PROVIX ACADEMY · LEADERSHIP</p>
+          <h2 id="coach-name">Mithun<br /><span>Pilakka.</span></h2>
+          <p className="coach-title">CEO &amp; Head Coach</p>
+          <p className="coach-bio">A coach, competitor and leader. Mithun brings nearly eight years of experience to building athletes with sound technique, physical readiness and the confidence to compete.</p>
+          <p className="coach-bio">As CEO of PROVIX, he leads with the same belief that shapes his coaching: progress is built one purposeful session at a time.</p>
+          <div className="coach-contact-links">
+            <a href="https://www.instagram.com/mithunpilakka/" target="_blank" rel="noreferrer">Follow Mithun on Instagram <ArrowUpRight size={15} /></a>
+          </div>
+        </div>
+        <div className="coach-portrait">
+          <div className="coach-portrait-orbit" aria-hidden="true" />
+          <img src="/assets/Subject.png" alt="Mithun Pilakka, PROVIX CEO and head coach" />
+          <span className="coach-portrait-caption"><span className="coach-status-dot" />LEADERSHIP · PERFORMANCE · PURPOSE</span>
+          {experienceHighlights.map((highlight, index) => {
+            const isActive = activeHighlight === index
+            return (
+              <button
+                type="button"
+                key={highlight.position}
+                className={`coach-orbit-card coach-orbit-card--${highlight.position}${isActive ? ' is-active' : ''}`}
+                aria-expanded={isActive}
+                aria-controls={`coach-highlight-detail-${index}`}
+                aria-label={`${highlight.label}: ${highlight.value}. ${isActive ? 'Hide' : 'Show'} details`}
+                onClick={() => setActiveHighlight(isActive ? null : index)}
+              >
+                <span className="coach-orbit-label">{highlight.label}</span>
+                <strong>{highlight.value}</strong>
+                <span className="coach-orbit-detail" id={`coach-highlight-detail-${index}`} aria-hidden={!isActive}>{highlight.detail}</span>
+                <span className="coach-orbit-action">{isActive ? 'Close detail' : 'Explore detail'} <span aria-hidden="true">{isActive ? '−' : '+'}</span></span>
+              </button>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className="coach-experience" aria-labelledby="coach-experience-title">
+        <div className="coach-experience-heading">
+          <div><p className="eyebrow">COACHING EXPERIENCE</p><h3 id="coach-experience-title">A career built around athlete development.</h3></div>
+          <p>From senior coaching in Bangalore to leading badminton programmes in the UAE, each role adds a new chapter to Mithun’s work on court.</p>
+        </div>
+        <div className="coach-details">
+          <div className="coach-history">
+            <div className="coach-section-heading">
+              <p className="eyebrow">CAREER TIMELINE</p>
+              <h3>Leading from the front.</h3>
+            </div>
+            <ol className="coach-timeline">
+              {coachingHistory.map((item) => (
+                <li key={`${item.organisation}-${item.period}`}>
+                  <span className="coach-timeline-period">{item.period}</span>
+                  <div><h4>{item.organisation}</h4><p>{item.role}</p></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <aside className="coach-specialisms">
+            <p className="eyebrow">COACHING APPROACH</p>
+            <h3>More than technique.</h3>
+            <p>Good coaching sees the whole athlete. Mithun’s work brings the key pieces of development together:</p>
+            <ul>
+              <li><span><BriefcaseBusiness size={17} /></span><div><strong>Leadership &amp; team management</strong><p>Building a focused, supportive team culture.</p></div></li>
+              <li><span><Medal size={17} /></span><div><strong>Fitness &amp; conditioning</strong><p>Developing physical readiness alongside court skills.</p></div></li>
+              <li><span><Award size={17} /></span><div><strong>Talent &amp; athlete development</strong><p>Recognising potential and supporting steady progress.</p></div></li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section className="coach-achievements" aria-labelledby="coach-achievements-title">
+        <div className="coach-achievements-heading">
+          <div><p className="eyebrow">COMPETITIVE RECORD</p><h3 id="coach-achievements-title">Earned through<br />every rally.</h3></div>
+          <p>From UAE podium finishes to international competition, Mithun’s playing experience informs the perspective he brings to coaching.</p>
+        </div>
+        <div className="coach-results-grid">
+          <article className="coach-results-card">
+            <div className="coach-results-title"><Trophy size={21} /><div><span>UAE</span><h4>Championship results</h4></div></div>
+            <ul>{uaeResults.map((result) => <li key={result}>{result}</li>)}</ul>
+          </article>
+          <article className="coach-results-card coach-international-card">
+            <div className="coach-results-title"><Medal size={21} /><div><span>INTERNATIONAL</span><h4>On the world stage</h4></div></div>
+            <ul>
+              <li>Apacs Kazakhstan International Series — quarter-finalist, 2023</li>
+              <li>Manama Bahrain International Challenge — participant, 2023</li>
+            </ul>
+            <div className="coach-results-note">Competitive experience across UAE and international badminton.</div>
+          </article>
+        </div>
+      </section>
+
+      <section className="coach-credentials">
+        <div className="coach-credentials-heading">
+          <p className="eyebrow">QUALIFICATIONS &amp; BACKGROUND</p>
+          <h3>Committed to<br />getting better.</h3>
+          <p>Professional training, a multidisciplinary education and a global outlook underpin Mithun’s work with athletes.</p>
+        </div>
+        <div className="coach-qualifications">
+          {qualifications.map((qualification) => (
+            <article key={qualification.name}>
+              <span className="coach-qualification-icon"><GraduationCap size={19} /></span>
+              <div><h4>{qualification.name}</h4><p>{qualification.issuer}</p><span>{qualification.detail}</span></div>
+            </article>
+          ))}
+          <article className="coach-languages">
+            <span className="coach-qualification-icon"><Languages size={19} /></span>
+            <div><h4>Languages</h4><p>English · Hindi · Tamil</p></div>
+          </article>
+          <article className="coach-contact-card">
+            <span className="coach-qualification-icon"><MessageCircle size={19} /></span>
+            <div><h4>Get in touch</h4><a href="tel:+971508937075">+971 50 893 7075</a><a href="mailto:mithunpilaka@gmail.com">mithunpilaka@gmail.com</a></div>
+          </article>
+        </div>
+      </section>
+
+      <section className="coach-education">
+        <div><p className="eyebrow">EDUCATION</p><h3>A broad foundation.</h3></div>
+        <ul>
+          <li><strong>Diploma in Computer &amp; Hardware</strong><span>Nirmalagiri College, Kannur, Kerala</span></li>
+          <li><strong>Microsoft Certified IT Professional</strong></li>
+          <li><strong>CNC Programmer cum Operator</strong><span>Government ITI, Kannur</span></li>
+          <li><strong>Higher Secondary</strong><span>Board of Secondary Education, Kerala State</span></li>
+          <li><strong>SSLC</strong><span>Board of Examination, Kerala State</span></li>
+        </ul>
+      </section>
+    </div>
+  )
+}
+
 function Academy() {
   const [faq, setFaq] = useState<number | null>(0)
   const faqs = [
@@ -334,6 +497,7 @@ function Academy() {
     <>
       <PageBanner eyebrow="PROVIX BADMINTON ACADEMY" title="Develop Your Game. Elevate Your Performance." copy="Professional badminton coaching designed to build skills, confidence and performance." image={images.badminton} />
       <section className="section academy-intro"><div><p className="eyebrow">COACHING PROGRAMMES</p><h2>Training with direction.</h2></div><div><p>Choose a programme that fits your age, experience and goals. Each pathway is built around developing your game through badminton.</p></div></section>
+      <AcademyCoachProfile />
       <section className="programmes">
         {siteConfig.academyPrograms.map((program, i) => (
           <article className={i === 4 ? 'personal' : ''} key={program.name}>
@@ -386,7 +550,10 @@ function Retail() {
             </article>
           ))}
         </div>
-        <div className="sports-range-cta"><WhatsAppButton message="Hello ONE+ SPORTS, I am interested in sports equipment. Could you help me find the right collection?" label="Enquire About Equipment" /></div>
+        <div className="sports-range-cta">
+          <WhatsAppButton message="Hello ONE+ SPORTS, I am interested in sports equipment. Could you help me find the right collection?" label="Enquire About Equipment" />
+          <a className="button button-outline" href={siteConfig.retailSocialUrl} target="_blank" rel="noreferrer">ONE+ SPORTS Instagram</a>
+        </div>
       </section>
       <section className="shipping"><div><p className="eyebrow">UAE & GCC SHIPPING</p><h2>Serving sports enthusiasts across the region.</h2></div><div><p>Contact our team for UAE service, GCC shipping enquiries, product recommendations and bulk orders.</p><WhatsAppButton message="Hello ONE+ SPORTS, I would like to enquire about product availability and shipping." /></div></section>
       <section className="section store"><div><p className="eyebrow">VISIT OUR STORE</p><h2>ONE+ SPORTS<br />Ras Al Khaimah</h2><p>{siteConfig.storeAddress}</p><div className="button-row"><a className="button button-primary" href="https://maps.google.com/?q=Ras+Al+Khaimah+United+Arab+Emirates" target="_blank" rel="noreferrer">Get Directions</a><WhatsAppButton message="Hello ONE+ SPORTS, I would like to visit your store." /></div></div><div className="map-placeholder"><span>MAP</span><p>Ras Al Khaimah, UAE</p></div></section>
@@ -395,38 +562,38 @@ function Retail() {
 }
 
 function Contact() {
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle')
-  const [errors, setErrors] = useState<Record<string, string>>({})
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
-    const next: Record<string, string> = {}
-    ;(['name', 'email', 'phone', 'subject', 'message'] as const).forEach(key => {
-      if (!String(data.get(key) || '').trim()) next[key] = 'This field is required.'
-    })
-    if (String(data.get('email') || '') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.get('email')))) next.email = 'Enter a valid email address.'
-    setErrors(next)
-    if (Object.keys(next).length) return
-    setStatus('loading')
-    window.setTimeout(() => setStatus('success'), 700)
+    const fields = [
+      `Name: ${String(data.get('name') || '').trim()}`,
+      `Email: ${String(data.get('email') || '').trim() || 'Not provided'}`,
+      `Phone: ${String(data.get('phone') || '').trim() || 'Not provided'}`,
+      `Enquiry type: ${String(data.get('type') || '').trim()}`,
+      `Subject: ${String(data.get('subject') || '').trim() || 'Not provided'}`,
+      `Message: ${String(data.get('message') || '').trim()}`,
+    ]
+    const message = `Hello PROVIX, I have an enquiry.\n\n${fields.join('\n')}`
+    const href = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(message)}`
+    window.open(href, '_blank', 'noopener,noreferrer')
   }
+
   return (
     <>
-      <PageBanner eyebrow="CONTACT PROVIX" title="Let’s talk sports." copy="Choose the right enquiry path and our team will help you get started." image={images.sport} />
+      <PageBanner eyebrow="CONTACT PROVIX" title="Let’s talk sports." copy="Find the right team for your coaching, product or partnership enquiries." image={images.sport} />
       <section className="section contact-layout">
         <aside><p className="eyebrow">CONTACT OPTIONS</p><h2>How can we help?</h2><div className="contact-options"><article><span>01</span><h3>General Enquiries</h3><p>Company, partnerships and general questions.</p></article><article><span>02</span><h3>Academy Enquiries</h3><p>Coaching programmes and training information.</p></article><article><span>03</span><h3>Retail Enquiries</h3><p>Products, equipment recommendations and shipping.</p></article></div></aside>
-        <form className="contact-form" onSubmit={submit} noValidate>
-          {status === 'success' ? <div className="form-success"><h2>Thank you.</h2><p>Your enquiry has been recorded. This demo form requires a backend email service for live submission.</p><button type="button" className="button button-primary" onClick={() => setStatus('idle')}>Send another enquiry</button></div> : <>
-            <div className="form-grid">
-              <label>Full Name<input name="name" placeholder="Your name" />{errors.name && <small>{errors.name}</small>}</label>
-              <label>Email Address<input name="email" type="email" placeholder="you@example.com" />{errors.email && <small>{errors.email}</small>}</label>
-              <label>Phone Number<input name="phone" type="tel" placeholder="+971" />{errors.phone && <small>{errors.phone}</small>}</label>
-              <label>Enquiry Type<select name="type" defaultValue="General"><option>General</option><option>Academy</option><option>Retail</option><option>Partnership</option></select></label>
-              <label className="full">Subject<input name="subject" placeholder="How can we help?" />{errors.subject && <small>{errors.subject}</small>}</label>
-              <label className="full">Message<textarea name="message" rows={6} placeholder="Tell us about your enquiry" />{errors.message && <small>{errors.message}</small>}</label>
-            </div>
-            <button className="button button-primary" type="submit" disabled={status === 'loading'}>{status === 'loading' ? 'Sending…' : 'Send Enquiry'}<ArrowRight size={18} /></button>
-          </>}
+        <form className="contact-form" onSubmit={submit}>
+          <div className="form-grid">
+            <label>Full Name<input name="name" placeholder="Your name" autoComplete="name" required /></label>
+            <label>Email Address<input name="email" type="email" placeholder="you@example.com" autoComplete="email" /></label>
+            <label>Phone Number<input name="phone" type="tel" placeholder="+971" autoComplete="tel" /></label>
+            <label>Enquiry Type<select name="type" defaultValue="General"><option>General</option><option>Academy</option><option>Retail</option><option>Partnership</option></select></label>
+            <label className="full">Subject<input name="subject" placeholder="How can we help?" /></label>
+            <label className="full">Message<textarea name="message" rows={6} placeholder="Tell us about your enquiry" required /></label>
+          </div>
+          <p className="contact-form-note">WhatsApp will open with your enquiry ready for you to send.</p>
+          <button className="button button-primary" type="submit"><MessageCircle size={18} />Continue to WhatsApp</button>
         </form>
       </section>
     </>

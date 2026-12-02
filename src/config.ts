@@ -1,9 +1,10 @@
 export const siteConfig = {
-  whatsapp: '',
+  whatsapp: '971504848236',
   email: '',
   phone: '',
   storeAddress: 'Ras Al Khaimah, United Arab Emirates',
-  socialUrl: '',
+  socialUrl: 'https://www.instagram.com/provixsportsacademy?evlk=MWxubmo1eXVnNnNocw==',
+  retailSocialUrl: 'https://www.instagram.com/oneplusports?gwpx=MWY4dXQ4YzF6cms4NA==',
   academyPrograms: [
     { name: 'Kids Coaching', text: 'Build coordination, movement and racket skills in a welcoming, structured environment.', image: '/assets/CCF8CC94-EDE4-4AB4-99CF-8DB88C77E7D3.jpeg', imageAlt: 'Children practising badminton together indoors', imagePosition: 'center 50%' },
     { name: 'Intermediate Coaching', text: 'Sharpen footwork, shot accuracy and tactical awareness through focused practice.', image: '/assets/retail-badminton.jpg', imageAlt: 'Badminton player preparing to return a shot indoors', imagePosition: 'center 34%' },
