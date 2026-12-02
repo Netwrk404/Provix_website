@@ -1,5 +1,5 @@
 export const siteConfig = {
-  whatsapp: '971504848236',
+  whatsapp: '971544663861',
   email: '',
   phone: '',
   storeAddress: 'Ras Al Khaimah, United Arab Emirates',
